@@ -53,23 +53,17 @@ async function runReminderCron() {
         timeStyle: "short",
       });
 
+      const contactPerson = r.contactPerson || r.clientName || "Client";
+      const serviceName = r.serviceType || "service";
+      const projectName = r.projectName || "-";
+      const amount = r.amount ?? "-";
+
       const isExpired = now >= r.expiryDate;
       const noticeTitle = isExpired ? "Subscription Expired Notice" : "Subscription Expiry Notice";
-      const statusLine = isExpired
-        ? `Your service has expired on ${expiryIST}.`
-        : `Your service is about to expire on ${expiryIST}.`;
 
-      const message = `
-📢 ${noticeTitle}
+      const message = `Dear ${contactPerson}, Your ${serviceName} for ${projectName} expires on ${expiryIST}. Please pay ₹${amount} (excluding taxes) to avoid service interruption.
 
-Client: ${r.clientName}
-Project: ${r.projectName}
-Domain: ${r.domainName || "-"}
-Expiry: ${expiryIST}
-Amount: ₹${r.amount ?? "-"}
-
-${statusLine}
-`;
+— Lemonade Software Developers`;
 
       if (r.mobile1) {
         try {
