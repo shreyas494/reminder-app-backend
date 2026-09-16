@@ -175,8 +175,8 @@ export const getNearExpiryReminders = async (req, res) => {
 
   const query = {
     user: req.user.id,
-    status: "active",
-    expiryDate: { $gte: start, $lte: end },
+    status: { $in: ["active", "expired"] },
+    expiryDate: { $lte: end },
   };
 
   if (req.query.clientName) {
